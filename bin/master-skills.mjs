@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // master_skills: install and update the master_skills Agent Skills for your coding agents.
 // No dependencies. Nothing is overwritten silently, and backups are kept outside every
-// skills folder (~/.master_skills/backups/) so agents never load them as duplicate skills.
+// skills folder (~/.master-skills/backups/) so agents never load them as duplicate skills.
 //
 //   npx master-skills                         install for every agent found on this machine
 //   npx master-skills@latest update           update installed copies and add new skills
@@ -58,7 +58,7 @@ Options:
   -v, --version    print the version
   -h, --help       show this help
 
-Copies you edited are backed up to ~/.master_skills/backups/<time>/ before being replaced.
+Copies you edited are backed up to ~/.master-skills/backups/<time>/ before being replaced.
 
 Docs: https://github.com/medissaoui711/master_skills`;
 

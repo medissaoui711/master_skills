@@ -116,7 +116,7 @@ for dest in "${dirs[@]}"; do
         skipped=$((skipped + 1))
         continue
       fi
-      backup="$HOME/.master_skills/backups/$stamp/$(printf '%s' "${dest#"$HOME"/}" | tr -c 'A-Za-z0-9' '_')"
+      backup="$HOME/.master-skills/backups/$stamp/$(printf '%s' "${dest#"$HOME"/}" | tr -c 'A-Za-z0-9' '_')"
       mkdir -p "$backup"
       mv "$target" "$backup/$name"
       echo "  backed up existing $name to $backup/$name"

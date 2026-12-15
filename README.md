@@ -420,7 +420,7 @@ The Senior Five began as five prompts shared in the AI-engineering community; th
 
 ## ⭐ Star history
 
-<a href="https://star-history.com/#medissaoui711/master_skills&Date">
+<a href="https://star-history.com/#medissaoui711/master_skills">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=medissaoui711/master_skills&type=Date&theme=dark">
     <img alt="Star history chart" src="https://api.star-history.com/svg?repos=medissaoui711/master_skills&type=Date" width="640">

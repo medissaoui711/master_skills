@@ -15,8 +15,8 @@
   <a href="https://agentskills.io"><img alt="Agent Skills open standard" src="https://img.shields.io/badge/Agent%20Skills-open%20standard-34D399?style=flat-square"></a>
   <a href="https://www.npmjs.com/package/senior-skills"><img alt="npm" src="https://img.shields.io/npm/v/senior-skills?style=flat-square&color=CB3837&label=npx%20senior-skills"></a>
   <a href="#-quick-start"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square"></a>
-  <a href="https://github.com/milad-raeisi/senior-skills/actions/workflows/validate.yml"><img alt="validate" src="https://img.shields.io/github/actions/workflow/status/milad-raeisi/senior-skills/validate.yml?branch=main&style=flat-square&label=validate"></a>
-  <a href="https://github.com/milad-raeisi/senior-skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/milad-raeisi/senior-skills?style=flat-square&color=FBBF24"></a>
+  <a href="https://github.com/milad-raeisi/senior-skills/actions/workflows/validate.yml"><img alt="validate" src="https://img.shields.io/github/actions/workflow/status/milad-raeisi/master-skills/validate.yml?branch=main&style=flat-square&label=validate"></a>
+  <a href="https://github.com/milad-raeisi/master-skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/milad-raeisi/senior-skills?style=flat-square&color=FBBF24"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-EC4899?style=flat-square"></a>
 </p>
 

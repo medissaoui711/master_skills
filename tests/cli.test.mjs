@@ -11,7 +11,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const CLI = join(ROOT, "bin", "master_skills.mjs");
+const CLI = join(ROOT, "bin", "master-skills.mjs");
 const SKILLS = readdirSync(join(ROOT, "skills"))
   .filter((name) => existsSync(join(ROOT, "skills", name, "SKILL.md")))
   .sort();

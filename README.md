@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="master-skills: stop prompting your AI like an intern" width="100%">
+<img src="assets/banner.svg" alt="master_skills: stop prompting your AI like an intern" width="100%">
 
 <br>
 
@@ -16,7 +16,7 @@
   <a href="https://www.npmjs.com/package/master-skills"><img alt="npm" src="https://img.shields.io/npm/v/master-skills?style=flat-square&color=CB3837&label=npx%20master-skills"></a>
   <a href="#-quick-start"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square"></a>
   <a href="https://github.com/medissaoui711/master_skills/actions/workflows/validate.yml"><img alt="validate" src="https://img.shields.io/github/actions/workflow/status/medissaoui711/master-skills/validate.yml?branch=main&style=flat-square&label=validate"></a>
-  <a href="https://github.com/medissaoui711/master-skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/medissaoui711/master_skills?style=flat-square&color=FBBF24"></a>
+  <a href="https://github.com/medissaoui711/master_skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/medissaoui711/master_skills?style=flat-square&color=FBBF24"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-EC4899?style=flat-square"></a>
 </p>
 

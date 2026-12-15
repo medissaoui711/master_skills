@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="senior-skills: stop prompting your AI like an intern" width="100%">
+<img src="assets/banner.svg" alt="master-skills: stop prompting your AI like an intern" width="100%">
 
 <br>
 

@@ -1,9 +1,9 @@
 {
-  "name": "senior-skills",
-  "version": "1.2.0",
+  "name": "master-skills",
+  "version": "1.0.0",
   "description": "Stop prompting your AI like an intern. 15 Agent Skills that give Claude Code, Codex, Cursor, Gemini CLI and Copilot a staff engineer's judgment.",
   "bin": {
-    "senior-skills": "bin/senior-skills.mjs"
+    "master-skills": "bin/master-skills.mjs"
   },
   "files": [
     "bin/",
@@ -27,14 +27,17 @@
     "debugging",
     "tdd"
   ],
-  "homepage": "https://github.com/milad-raeisi/senior-skills#readme",
+  "homepage": "https://github.com/medissaoui711/master_skills",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/milad-raeisi/senior-skills.git"
+    "url": "git+https://github.com/medissaoui711/master_skills.git"
   },
   "bugs": {
-    "url": "https://github.com/milad-raeisi/senior-skills/issues"
+    "url": "https://github.com/medissaoui711/master_skills/issues"
   },
-  "author": "Milad Raeisi",
-  "license": "MIT"
+  "author": "Mohamed Issaoui",
+  "license": "MIT",
+  "contributors": [
+    "Original author: Milad Raeisi"
+  ]
 }

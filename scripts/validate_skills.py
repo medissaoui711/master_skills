@@ -89,8 +89,9 @@ def check_manifests() -> str | None:
         except json.JSONDecodeError as exc:
             error(rel, f"invalid JSON: {exc}")
             continue
-        if data.get("name") != "senior-skills":
-            error(rel, f"name should be 'senior-skills', found {data.get('name')!r}")
+        expected_name = "master-skills" if rel == "package.json" else "master_skills"
+        if data.get("name") != expected_name:
+            error(rel, f"name should be {expected_name!r}, found {data.get('name')!r}")
         if rel.endswith("marketplace.json"):
             plugins = data.get("plugins") or []
             if not plugins:

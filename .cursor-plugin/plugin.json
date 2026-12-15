@@ -1,13 +1,14 @@
 {
-  "name": "senior-skills",
-  "displayName": "Senior Skills",
+  "name": "master_skills",
+  "displayName": "master_skills",
   "description": "Staff-engineer judgment for coding agents: state machines, prior art, bug triage, finishing the job, CI audits, debugging, TDD, review, and security.",
-  "version": "1.2.0",
+  "version": "1.0.0",
   "author": {
-    "name": "Milad Raeisi"
+    "name": "Mohamed Issaoui",
+    "url": "https://github.com/medissaoui711"
   },
-  "homepage": "https://github.com/milad-raeisi/senior-skills",
-  "repository": "https://github.com/milad-raeisi/senior-skills",
+  "homepage": "https://github.com/medissaoui711/master_skills",
+  "repository": "https://github.com/medissaoui711/master_skills",
   "license": "MIT",
   "keywords": [
     "skills",

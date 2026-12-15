@@ -1,6 +1,6 @@
 # AGENTS.md
 
-senior-skills is a library of Agent Skills (`skills/<name>/SKILL.md`) that give coding agents staff-engineer judgment. It ships as a Claude Code plugin and marketplace, a Codex, Cursor, and Gemini CLI extension, and plain skill folders for any agent.
+master_skills is a library of Agent Skills (`skills/<name>/SKILL.md`) that give coding agents staff-engineer judgment. It ships as a Claude Code plugin and marketplace, a Codex, Cursor, and Gemini CLI extension, and plain skill folders for any agent.
 
 ## Using these skills in this repo
 
@@ -13,7 +13,7 @@ Start with `skills/senior-engineer/SKILL.md`; its routing table says which skill
 - CLI tests: `node --test tests/cli.test.mjs`
 - Try the CI auditor offline: `python3 skills/ci-auditor/scripts/ci_audit.py --from-raw <file>` (create the file with `--save-raw`)
 - Install locally for testing: `./scripts/install.sh --agent claude --link`
-- Try the npx installer from the checkout: `node bin/senior-skills.mjs --list` (or `--dir <scratch-dir>` to test an install)
+- Try the npx installer from the checkout: `node bin/master-skills.mjs --list` (or `--dir <scratch-dir>` to test an install)
 
 Run the validator and tests before finishing any change.
 
@@ -23,7 +23,7 @@ Run the validator and tests before finishing any change.
 - `skills/<name>/references/`: long material loaded only when the skill points to it.
 - `skills/<name>/scripts/`: deterministic helpers; Python standard library only.
 - `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`, `package.json`: per-agent manifests and the npm package. Keep their `version` fields equal.
-- `bin/senior-skills.mjs`: the `npx senior-skills` installer; Node.js standard library only.
+- `bin/master-skills.mjs`: the `npx master-skills` installer; Node.js standard library only.
 - `prompts/`: copy-paste prompt versions for chat UIs without skill support.
 
 ## Conventions for skills

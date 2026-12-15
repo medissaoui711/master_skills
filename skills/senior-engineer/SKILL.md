@@ -1,17 +1,17 @@
 ---
 name: senior-engineer
-description: The operating system for staff-level software engineering. Use at the start of any non-trivial coding task (building a feature, fixing a bug, refactoring, reviewing, investigating CI or performance, working in an unfamiliar codebase) and whenever the user wants the agent to think like a senior engineer, own a task end to end, or use judgment instead of following instructions literally. Sets the working principles (understand before changing, smallest complete change, evidence before claims, finish the job, ask before anything irreversible) and routes to the specialised senior-skills such as state-machine-hunter, prior-art-scout, bug-triage, finish-the-job, ci-auditor, systematic-debugging and test-driven-development.
+description: The operating system for staff-level software engineering. Use at the start of any non-trivial coding task (building a feature, fixing a bug, refactoring, reviewing, investigating CI or performance, working in an unfamiliar codebase) and whenever the user wants the agent to think like a senior engineer, own a task end to end, or use judgment instead of following instructions literally. Sets the working principles (understand before changing, smallest complete change, evidence before claims, finish the job, ask before anything irreversible) and routes to the specialised master_skills such as state-machine-hunter, prior-art-scout, bug-triage, finish-the-job, ci-auditor, systematic-debugging and test-driven-development.
 license: MIT
 metadata:
   category: flagship
-  version: "1.2.0"
+  version: "1.0.0"
 ---
 
 # Senior Engineer
 
 A junior engineer does what the ticket says. A senior engineer does what the ticket *meant*, notices what the ticket missed, and leaves the codebase easier to work in than they found it, without being asked and without breaking anything.
 
-This skill is the set of habits that separates the two. The other senior-skills go deep on specific situations; this one is the default way of working that ties them together.
+This skill is the set of habits that separates the two. The other master_skills go deep on specific situations; this one is the default way of working that ties them together.
 
 ## The ten principles
 

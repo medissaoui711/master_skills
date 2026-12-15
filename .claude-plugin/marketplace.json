@@ -1,23 +1,24 @@
 {
-  "name": "senior-skills",
+  "name": "master_skills",
   "owner": {
-    "name": "Milad Raeisi"
+    "name": "Mohamed Issaoui"
   },
   "metadata": {
     "description": "Staff-engineer judgment for coding agents.",
-    "version": "1.2.0"
+    "version": "1.0.0"
   },
   "plugins": [
     {
-      "name": "senior-skills",
+      "name": "master_skills",
       "source": "./",
       "description": "Staff-engineer judgment for coding agents: 15 skills including state-machine-hunter, prior-art-scout, bug-triage, finish-the-job, ci-auditor, systematic debugging, TDD, code review, and security review.",
-      "version": "1.2.0",
+      "version": "1.0.0",
       "author": {
-        "name": "Milad Raeisi"
+        "name": "Mohamed Issaoui",
+        "url": "https://github.com/medissaoui711"
       },
-      "homepage": "https://github.com/milad-raeisi/senior-skills",
-      "repository": "https://github.com/milad-raeisi/senior-skills",
+      "homepage": "https://github.com/medissaoui711/master_skills",
+      "repository": "https://github.com/medissaoui711/master_skills",
       "license": "MIT",
       "category": "development",
       "keywords": [

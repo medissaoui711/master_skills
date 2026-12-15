@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// senior-skills: install and update the senior-skills Agent Skills for your coding agents.
+// master_skills: install and update the master_skills Agent Skills for your coding agents.
 // No dependencies. Nothing is overwritten silently, and backups are kept outside every
-// skills folder (~/.senior-skills/backups/) so agents never load them as duplicate skills.
+// skills folder (~/.master_skills/backups/) so agents never load them as duplicate skills.
 //
-//   npx senior-skills                         install for every agent found on this machine
-//   npx senior-skills@latest update           update installed copies and add new skills
-//   npx senior-skills --agent claude          one agent (repeatable, comma-separated, or "all")
-//   npx senior-skills --dir ./.agents/skills  any folder, e.g. project-level skills
-//   npx senior-skills --only bug-triage,ci-auditor
-//   npx senior-skills list                    show the skills in this package
+//   npx master-skills                         install for every agent found on this machine
+//   npx master-skills@latest update           update installed copies and add new skills
+//   npx master-skills --agent claude          one agent (repeatable, comma-separated, or "all")
+//   npx master-skills --dir ./.agents/skills  any folder, e.g. project-level skills
+//   npx master-skills --only bug-triage,ci-auditor
+//   npx master-skills list                    show the skills in this package
 
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -21,9 +21,9 @@ const SKILLS_DIR = join(PKG_ROOT, "skills");
 const { version } = JSON.parse(readFileSync(join(PKG_ROOT, "package.json"), "utf8"));
 
 const HOME = homedir();
-const BACKUP_ROOT = join(HOME, ".senior-skills", "backups");
-const MANIFEST = ".senior-skills.json";
-// Every senior-skills SKILL.md declares one of these categories; it's how we recognise our own copies.
+const BACKUP_ROOT = join(HOME, ".master-skills", "backups");
+const MANIFEST = ".master-skills.json";
+// Every master_skills SKILL.md declares one of these categories; it's how we recognise our own copies.
 const SIGNATURE = /^\s+category:\s*"?(flagship|senior-five|craft)"?\s*$/m;
 
 // `marker` is the folder whose presence means the agent is installed; `dir` is where its skills live.
@@ -38,15 +38,15 @@ const AGENTS = {
 };
 const COMMANDS = ["install", "update", "list"];
 
-const HELP = `senior-skills ${version}: staff-engineer judgment for coding agents
+const HELP = `master-skills ${version}: staff-engineer judgment for coding agents
 
-Usage: npx senior-skills [install | update | list] [options]
+Usage: npx master-skills [install | update | list] [options]
 
 Commands:
   install    (default) install the skills for each agent found on this machine,
              or Claude Code if none is found; existing copies are left untouched
-  update     update installed senior-skills to this version and add any new ones;
-             run it as "npx senior-skills@latest update" to get the newest release
+  update     update installed master_skills to this version and add any new ones;
+             run it as "npx master-skills@latest update" to get the newest release
   list       list the skills in this package
 
 Options:
@@ -58,9 +58,9 @@ Options:
   -v, --version    print the version
   -h, --help       show this help
 
-Copies you edited are backed up to ~/.senior-skills/backups/<time>/ before being replaced.
+Copies you edited are backed up to ~/.master_skills/backups/<time>/ before being replaced.
 
-Docs: https://github.com/milad-raeisi/senior-skills`;
+Docs: https://github.com/medissaoui711/master_skills`;
 
 class UsageError extends Error {}
 
@@ -139,7 +139,7 @@ function treeHash(dir, { ignoreVersion = false } = {}) {
   return hash.digest("hex");
 }
 
-/** True when `dir` holds a senior-skills skill named `skill` (any version). */
+/** True when `dir` holds a master_skills skill named `skill` (any version). */
 function isOurs(dir, skill) {
   try {
     const text = readFileSync(join(dir, "SKILL.md"), "utf8");
@@ -284,7 +284,7 @@ function main() {
 
   const all = availableSkills();
   if (opts.command === "list") {
-    console.log(`senior-skills ${version}: ${all.length} skills\n`);
+    console.log(`master-skills ${version}: ${all.length} skills\n`);
     for (const skill of all) console.log(`  ${skill.padEnd(26)} ${describe(skill)}`);
     return;
   }
@@ -292,25 +292,25 @@ function main() {
   let skills = all;
   if (opts.only) {
     const unknown = opts.only.filter((name) => !all.includes(name));
-    if (unknown.length) throw new UsageError(`unknown skill(s): ${unknown.join(", ")}. Run "npx senior-skills list" to see them.`);
+    if (unknown.length) throw new UsageError(`unknown skill(s): ${unknown.join(", ")}. Run "npx master-skills list" to see them.`);
     skills = opts.only;
   }
 
   const targets = resolveTargets(opts, all);
   if (targets.length === 0) {
-    console.log("No senior-skills installation found to update. Install with: npx senior-skills");
+    console.log("No master_skills installation found to update. Install with: npx master-skills");
     return;
   }
 
   const stamp = timestamp();
   const verb = opts.command === "update" ? "updating" : "installing";
-  console.log(`senior-skills ${version}: ${verb} ${skills.length} skill(s)\n`);
+  console.log(`master-skills ${version}: ${verb} ${skills.length} skill(s)\n`);
   const totals = { changed: 0, kept: false, backedUp: false };
   for (const target of targets) {
     const r = apply(skills, target, opts.command, opts.force, stamp);
     console.log(`  ✓ ${target.label.padEnd(15)} ${tildify(target.dir)}  (${summary(r)})`);
     if (r.foreign.length) {
-      console.log(`    left alone (same name, not from senior-skills): ${r.foreign.join(", ")}. Use --force to replace them.`);
+      console.log(`    left alone (same name, not from master_skills): ${r.foreign.join(", ")}. Use --force to replace them.`);
     }
     totals.changed += r.added.length + r.updated.length;
     totals.kept ||= r.kept.length > 0;
@@ -318,7 +318,7 @@ function main() {
   }
 
   if (totals.backedUp) console.log(`\nCopies that differed were backed up to ${tildify(join(BACKUP_ROOT, stamp))}/ (safe to delete).`);
-  if (totals.kept) console.log('\nSome installed skills differ from this version and were kept. To update them: npx senior-skills@latest update');
+  if (totals.kept) console.log('\nSome installed skills differ from this version and were kept. To update them: npx master-skills@latest update');
   console.log(
     totals.changed
       ? '\nRestart your agent session to load the changes. Then try: "Audit this repo\'s CI" or "Find the bugs that matter."'
@@ -330,9 +330,9 @@ try {
   main();
 } catch (error) {
   if (error instanceof UsageError) {
-    console.error(`senior-skills: ${error.message}\nRun "npx senior-skills --help" for usage.`);
+    console.error(`master-skills: ${error.message}\nRun "npx master-skills --help" for usage.`);
     process.exit(2);
   }
-  console.error(`senior-skills: ${error.message}`);
+  console.error(`master-skills: ${error.message}`);
   process.exit(1);
 }

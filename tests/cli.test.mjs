@@ -1,4 +1,4 @@
-// Tests for bin/senior-skills.mjs. Each test runs the CLI with a throwaway HOME.
+// Tests for bin/master-skills.mjs. Each test runs the CLI with a throwaway HOME.
 // Run: node --test tests/cli.test.mjs
 
 import assert from "node:assert/strict";
@@ -11,13 +11,13 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const CLI = join(ROOT, "bin", "senior-skills.mjs");
+const CLI = join(ROOT, "bin", "master_skills.mjs");
 const SKILLS = readdirSync(join(ROOT, "skills"))
   .filter((name) => existsSync(join(ROOT, "skills", name, "SKILL.md")))
   .sort();
 
 function makeHome(...agentFolders) {
-  const home = mkdtempSync(join(tmpdir(), "senior-skills-test-"));
+  const home = mkdtempSync(join(tmpdir(), "master-skills-test-"));
   for (const folder of agentFolders) mkdirSync(join(home, folder), { recursive: true });
   return home;
 }
@@ -35,7 +35,7 @@ const skillFile = (home, skill) => join(home, ".claude", "skills", skill, "SKILL
 const packageFile = (skill) => join(ROOT, "skills", skill, "SKILL.md");
 
 function backups(home) {
-  const root = join(home, ".senior-skills", "backups");
+  const root = join(home, ".master-skills", "backups");
   return existsSync(root) ? readdirSync(root).map((stamp) => join(root, stamp)) : [];
 }
 
@@ -103,7 +103,7 @@ test("update replaces an unedited copy from an older release without a backup", 
   run(home);
   // Pretend an older release installed this content, and the user never touched it.
   appendFileSync(skillFile(home, "ci-auditor"), "\nolder release text\n");
-  const manifestPath = join(home, ".claude", "skills", ".senior-skills.json");
+  const manifestPath = join(home, ".claude", "skills", ".master-skills.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   manifest.skills["ci-auditor"] = treeHash(join(home, ".claude", "skills", "ci-auditor"));
   writeFileSync(manifestPath, JSON.stringify(manifest));
@@ -118,7 +118,7 @@ test("update replaces an older release that differs only in its version line, wi
   const home = makeHome(".claude");
   run(home);
   // An install from a release that wrote no manifest (1.1.0 and earlier), at an older version.
-  rmSync(join(home, ".claude", "skills", ".senior-skills.json"));
+  rmSync(join(home, ".claude", "skills", ".master-skills.json"));
   const file = skillFile(home, "bug-triage");
   writeFileSync(file, readFileSync(file, "utf8").replace(/^(\s+version:).*$/m, '$1 "0.9.0"'));
 
@@ -136,7 +136,7 @@ test("update leaves a same-named skill from elsewhere alone unless --force", () 
 
   run(home);
   const { out } = run(home, "update");
-  assert.match(out, /left alone \(same name, not from senior-skills\): staff-review/);
+  assert.match(out, /left alone \(same name, not from master_skills\): staff-review/);
   assert.equal(readFileSync(skillFile(home, "staff-review"), "utf8"), foreign);
 
   assert.match(run(home, "update", "--force").out, /1 updated/);
@@ -156,14 +156,14 @@ test("update without an existing install changes nothing", () => {
   const home = makeHome(".claude");
   const { code, out } = run(home, "update");
   assert.equal(code, 0);
-  assert.match(out, /No senior-skills installation found/);
+  assert.match(out, /No master_skills installation found/);
   assert.equal(existsSync(join(home, ".claude", "skills")), false);
 });
 
 test("update recognises copies installed by other tools or older releases (no manifest)", () => {
   const home = makeHome(".claude");
   run(home);
-  rmSync(join(home, ".claude", "skills", ".senior-skills.json"));
+  rmSync(join(home, ".claude", "skills", ".master-skills.json"));
   appendFileSync(skillFile(home, "finish-the-job"), "\nold\n");
   const { out } = run(home, "update");
   assert.match(out, /1 updated/);

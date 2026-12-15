@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install senior-skills into the skills directory of one or more coding agents.
+# Install master_skills into the skills directory of one or more coding agents.
 #
 #   ./scripts/install.sh                          # Claude Code (~/.claude/skills)
 #   ./scripts/install.sh --agent codex            # one agent
@@ -9,15 +9,15 @@
 #   ./scripts/install.sh --only bug-triage,ci-auditor
 #
 # Existing skills with the same name are skipped unless --force is given; with --force
-# they are moved to ~/.senior-skills/backups/<timestamp>/ first (outside every skills
+# they are moved to ~/.master-skills/backups/<timestamp>/ first (outside every skills
 # folder, so agents never load them), never deleted.
 #
 # Works from a clone, or piped from curl (it then clones the repo into a temp directory):
-#   curl -fsSL https://raw.githubusercontent.com/milad-raeisi/senior-skills/main/scripts/install.sh | bash -s -- --agent all
+#   curl -fsSL https://raw.githubusercontent.com/medissaoui711/master_skills/main/scripts/install.sh | bash -s -- --agent all
 
 set -euo pipefail
 
-REPO_URL="https://github.com/milad-raeisi/senior-skills.git"
+REPO_URL="https://github.com/medissaoui711/master_skills"
 
 usage() {
   sed -n '2,16p' "${BASH_SOURCE[0]:-/dev/null}" 2>/dev/null | sed 's/^# \{0,1\}//'
@@ -89,8 +89,8 @@ if [[ -z "$src_root" ]]; then
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
   echo "Cloning $REPO_URL ..."
-  git clone --quiet --depth 1 "$REPO_URL" "$tmp/senior-skills"
-  src_root="$tmp/senior-skills"
+  git clone --quiet --depth 1 "$REPO_URL" "$tmp/master_skills"
+  src_root="$tmp/master_skills"
 fi
 
 skills=()
@@ -116,7 +116,7 @@ for dest in "${dirs[@]}"; do
         skipped=$((skipped + 1))
         continue
       fi
-      backup="$HOME/.senior-skills/backups/$stamp/$(printf '%s' "${dest#"$HOME"/}" | tr -c 'A-Za-z0-9' '_')"
+      backup="$HOME/.master_skills/backups/$stamp/$(printf '%s' "${dest#"$HOME"/}" | tr -c 'A-Za-z0-9' '_')"
       mkdir -p "$backup"
       mv "$target" "$backup/$name"
       echo "  backed up existing $name to $backup/$name"

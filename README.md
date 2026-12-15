@@ -13,10 +13,10 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6366F1?style=flat-square"></a>
   <a href="#-all-15-skills"><img alt="15 skills" src="https://img.shields.io/badge/skills-15-22D3EE?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills open standard" src="https://img.shields.io/badge/Agent%20Skills-open%20standard-34D399?style=flat-square"></a>
-  <a href="https://www.npmjs.com/package/senior-skills"><img alt="npm" src="https://img.shields.io/npm/v/senior-skills?style=flat-square&color=CB3837&label=npx%20senior-skills"></a>
+  <a href="https://www.npmjs.com/package/master-skills"><img alt="npm" src="https://img.shields.io/npm/v/master-skills?style=flat-square&color=CB3837&label=npx%20master-skills"></a>
   <a href="#-quick-start"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square"></a>
-  <a href="https://github.com/milad-raeisi/senior-skills/actions/workflows/validate.yml"><img alt="validate" src="https://img.shields.io/github/actions/workflow/status/milad-raeisi/master-skills/validate.yml?branch=main&style=flat-square&label=validate"></a>
-  <a href="https://github.com/milad-raeisi/master-skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/milad-raeisi/senior-skills?style=flat-square&color=FBBF24"></a>
+  <a href="https://github.com/medissaoui711/master_skills/actions/workflows/validate.yml"><img alt="validate" src="https://img.shields.io/github/actions/workflow/status/medissaoui711/master-skills/validate.yml?branch=main&style=flat-square&label=validate"></a>
+  <a href="https://github.com/medissaoui711/master-skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/medissaoui711/master_skills?style=flat-square&color=FBBF24"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-EC4899?style=flat-square"></a>
 </p>
 
@@ -34,11 +34,11 @@ You have access to one of the most capable programmers ever built, and you're ha
 
 So it does what an eager intern does. It "fixes" every edge case it can imagine and hands you a sprawling diff. It writes a retry library from memory instead of checking how mature projects handle jitter. It edits your CI config on a hunch. It migrates most of the call sites, then asks *"Want me to continue?"*
 
-The model isn't the bottleneck. **The instructions are.** senior-skills replaces task-level prompts with the judgment calls senior engineers make without thinking, packaged as skills your agent loads automatically, exactly when they're relevant.
+The model isn't the bottleneck. **The instructions are.** master_skills replaces task-level prompts with the judgment calls senior engineers make without thinking, packaged as skills your agent loads automatically, exactly when they're relevant.
 
 ## What changes
 
-| You say | A junior agent | With senior-skills |
+| You say | A junior agent | With master_skills |
 |---|---|---|
 | "Find the bugs" | Patches everything it can imagine; defensive code everywhere | Scores each bug **likelihood × severity**, fixes what matters with regression tests, files the rest as issues |
 | "Add rate limiting" | Writes a token bucket from memory | Reads real open-source implementations and their bug trackers, picks the design that survives multiple instances, cites sources |
@@ -50,14 +50,14 @@ The model isn't the bottleneck. **The instructions are.** senior-skills replaces
 ## ⚡ Quick start
 
 <p align="center">
-  <img src="assets/quickstart.svg" alt="Step 1, install: npx senior-skills. Step 2, update: npx senior-skills@latest update." width="100%">
+  <img src="assets/quickstart.svg" alt="Step 1, install: npx master-skills. Step 2, update: npx master-skills@latest update." width="100%">
 </p>
 
 > [!TIP]
 > **Install** with one command. No clone, no fork, no account.
 >
 > ```bash
-> npx senior-skills
+> npx master-skills
 > ```
 >
 > It finds the coding agents on your machine (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode, Windsurf) and gives each one all 15 skills. Then restart your agent.
@@ -66,7 +66,7 @@ The model isn't the bottleneck. **The instructions are.** senior-skills replaces
 > **Update** whenever you like. New skills and improvements arrive with one command:
 >
 > ```bash
-> npx senior-skills@latest update
+> npx master-skills@latest update
 > ```
 >
 > Keep the `@latest`: it makes `npx` fetch the newest release instead of reusing a copy it cached earlier.
@@ -89,13 +89,13 @@ You should see `v20` or higher, for example `v22.11.0`. If you see `command not 
 **3. Install the skills.**
 
 ```bash
-npx senior-skills
+npx master-skills
 ```
 
 The first time, npm may ask `Ok to proceed? (y)`. Press <kbd>Enter</kbd>. You'll see one line for each agent it found:
 
 ```text
-senior-skills 1.2.0: installing 15 skill(s)
+master-skills 1.0.0: installing 15 skill(s)
 
   ✓ Claude Code     ~/.claude/skills  (15 added)
   ✓ Cursor          ~/.cursor/skills  (15 added)
@@ -105,7 +105,7 @@ senior-skills 1.2.0: installing 15 skill(s)
 
 **5. Try it.** Open a project and ask your agent something like *"Find the bugs that matter in this project"* or *"Audit this repo's CI"*. You don't need to name a skill; the right one loads by itself.
 
-**6. Stay up to date.** Every now and then, run `npx senior-skills@latest update`.
+**6. Stay up to date.** Every now and then, run `npx master-skills@latest update`.
 
 </details>
 
@@ -116,13 +116,13 @@ senior-skills 1.2.0: installing 15 skill(s)
 
 | You want to | Run |
 |---|---|
-| Install for every agent on this machine | `npx senior-skills` |
-| Update to the newest release | `npx senior-skills@latest update` |
-| Install for one agent only | `npx senior-skills --agent claude`<br><sub>also `codex`, `cursor`, `gemini`, `copilot`, `opencode`, `windsurf`, or `all`</sub> |
-| Install into a project, shared with your team through git | `npx senior-skills --dir ./.agents/skills` |
-| Install only some skills | `npx senior-skills --only bug-triage,ci-auditor` |
-| See which skills are included | `npx senior-skills list` |
-| See every option | `npx senior-skills --help` |
+| Install for every agent on this machine | `npx master-skills` |
+| Update to the newest release | `npx master-skills@latest update` |
+| Install for one agent only | `npx master-skills --agent claude`<br><sub>also `codex`, `cursor`, `gemini`, `copilot`, `opencode`, `windsurf`, or `all`</sub> |
+| Install into a project, shared with your team through git | `npx master-skills --dir ./.agents/skills` |
+| Install only some skills | `npx master-skills --only bug-triage,ci-auditor` |
+| See which skills are included | `npx master-skills list` |
+| See every option | `npx master-skills --help` |
 
 </details>
 
@@ -131,11 +131,11 @@ senior-skills 1.2.0: installing 15 skill(s)
 
 <br>
 
-- It only writes the 15 senior-skills folders into your agents' skills folders, such as `~/.claude/skills`. Your other skills are never modified.
+- It only writes the 15 master_skills folders into your agents' skills folders, such as `~/.claude/skills`. Your other skills are never modified.
 - `install` never overwrites: if a skill is already there, it is kept.
-- `update` replaces only copies that came from senior-skills. If you edited one yourself, your version is saved to `~/.senior-skills/backups/<time>/` first.
+- `update` replaces only copies that came from master_skills. If you edited one yourself, your version is saved to `~/.master-skills/backups/<time>/` first.
 - A different skill that happens to have the same name is left alone unless you add `--force`.
-- It has no dependencies, collects no data, and makes no network calls of its own; npm only downloads the package. The whole installer is one readable file: [`bin/senior-skills.mjs`](bin/senior-skills.mjs).
+- It has no dependencies, collects no data, and makes no network calls of its own; npm only downloads the package. The whole installer is one readable file: [`bin/master-skills.mjs`](bin/master-skills.mjs).
 
 </details>
 
@@ -147,18 +147,18 @@ senior-skills 1.2.0: installing 15 skill(s)
 | You see | What to do |
 |---|---|
 | `command not found: npx` or `node` | Install Node.js 20 or newer from [nodejs.org](https://nodejs.org), then open a new terminal. |
-| `could not determine executable to run` | An old copy is installed in the folder you're in, or in a folder above it. Run `npx senior-skills@latest`, which always uses the published version. |
+| `could not determine executable to run` | An old copy is installed in the folder you're in, or in a folder above it. Run `npx master-skills@latest`, which always uses the published version. |
 | The skills don't show up in your agent | Restart the agent, then check that the folder the installer printed exists. |
-| `Some installed skills differ from this version and were kept` | You already had an older or edited copy. Run `npx senior-skills@latest update`. |
-| Something else | [Open an issue](https://github.com/milad-raeisi/senior-skills/issues/new/choose) with the command you ran and what you saw. |
+| `Some installed skills differ from this version and were kept` | You already had an older or edited copy. Run `npx master-skills@latest update`. |
+| Something else | [Open an issue](https://github.com/medissaoui711/master_skills/issues/new/choose) with the command you ran and what you saw. |
 
 </details>
 
 **Prefer a Claude Code plugin?** Install from the marketplace and get updates through `/plugin`:
 
 ```text
-/plugin marketplace add milad-raeisi/senior-skills
-/plugin install senior-skills@senior-skills
+/plugin marketplace add medissaoui711/master_skills
+/plugin install master_skills@master_skills
 ```
 
 <details>
@@ -169,29 +169,29 @@ senior-skills 1.2.0: installing 15 skill(s)
 **The open [`skills`](https://github.com/vercel-labs/skills) CLI**, which supports many more agents:
 
 ```bash
-npx skills add milad-raeisi/senior-skills
+npx skills add medissaoui711/master_skills
 ```
 
 **Gemini CLI extension** (loads the senior-engineer principles into every session):
 
 ```bash
-gemini extensions install https://github.com/milad-raeisi/senior-skills
+gemini extensions install https://github.com/medissaoui711/master_skills
 ```
 
 **Install script**, for a local clone (add `--link` to symlink, so `git pull` keeps you updated):
 
 ```bash
-git clone https://github.com/milad-raeisi/senior-skills && cd senior-skills
+git clone https://github.com/medissaoui711/master_skills && cd master_skills
 ./scripts/install.sh --agent claude          # codex | cursor | gemini | copilot | opencode | windsurf | all
 ```
 
-Or without Node.js: `curl -fsSL https://raw.githubusercontent.com/milad-raeisi/senior-skills/main/scripts/install.sh | bash -s -- --agent all`
+Or without Node.js: `curl -fsSL https://raw.githubusercontent.com/medissaoui711/master_skills/main/scripts/install.sh | bash -s -- --agent all`
 
 **No agent at all?** Paste the prompts from [`prompts/the-senior-five.md`](prompts/the-senior-five.md) into any chat.
 
 </details>
 
-Then just work. Skills load on their own when your task matches. You can also call one by name: `/senior-skills:ci-auditor` in Claude Code, or *"use the bug-triage skill"* in any agent.
+Then just work. Skills load on their own when your task matches. You can also call one by name: `/master_skills:ci-auditor` in Claude Code, or *"use the bug-triage skill"* in any agent.
 
 ---
 
@@ -330,7 +330,7 @@ flowchart LR
 ## 🗂️ Repository layout
 
 ```text
-senior-skills/
+master_skills/
 ├── skills/
 │   ├── senior-engineer/            # flagship: principles + router
 │   ├── state-machine-hunter/       # + references/patterns.md (7 languages)
@@ -339,7 +339,7 @@ senior-skills/
 │   ├── finish-the-job/
 │   ├── ci-auditor/                 # + scripts/ci_audit.py
 │   └── ...                         # 9 core craft skills
-├── bin/senior-skills.mjs           # the `npx senior-skills` installer (no dependencies)
+├── bin/master-skills.mjs           # the `npx master-skills` installer (no dependencies)
 ├── prompts/the-senior-five.md      # copy-paste versions for any chat
 ├── scripts/install.sh              # the same installer in bash, for clones and curl
 ├── scripts/validate_skills.py      # frontmatter, links, manifests, routing
@@ -382,7 +382,7 @@ Every change is checked in CI: skill frontmatter and links, manifest versions, r
 <details>
 <summary><b>How is this different from superpowers or mattpocock/skills?</b></summary>
 
-<br>They're excellent, and they inspired parts of this repo (see below). senior-skills focuses on **judgment calls**: when to scout prior art, which bugs deserve code, when an agent may stop, how to split CI time, how to find implicit state machines. It pairs those with a compact core-craft set. If you install several libraries, keep one skill per topic (for example, one TDD skill) so they don't compete.
+<br>They're excellent, and they inspired parts of this repo (see below). master_skills focuses on **judgment calls**: when to scout prior art, which bugs deserve code, when an agent may stop, how to split CI time, how to find implicit state machines. It pairs those with a compact core-craft set. If you install several libraries, keep one skill per topic (for example, one TDD skill) so they don't compete.
 </details>
 
 <details>
@@ -395,7 +395,7 @@ Every change is checked in CI: skill frontmatter and links, manifest versions, r
 
 ## 🤝 Contributing
 
-Skill ideas, real-world failure reports, and ports to more agents are all welcome. The bar: **each skill must encode a judgment call that measurably changes what an agent does.** Read [CONTRIBUTING.md](CONTRIBUTING.md), open a [skill request](https://github.com/milad-raeisi/senior-skills/issues/new?template=skill-request.yml), or send a PR.
+Skill ideas, real-world failure reports, and ports to more agents are all welcome. The bar: **each skill must encode a judgment call that measurably changes what an agent does.** Read [CONTRIBUTING.md](CONTRIBUTING.md), open a [skill request](https://github.com/medissaoui711/master_skills/issues/new?template=skill-request.yml), or send a PR.
 
 ```bash
 python3 scripts/validate_skills.py && python3 -m unittest discover -s tests && node --test tests/cli.test.mjs
@@ -403,7 +403,7 @@ python3 scripts/validate_skills.py && python3 -m unittest discover -s tests && n
 
 ## 🙏 Standing on the shoulders of giants
 
-senior-skills is written from scratch, but it learned from people who figured out how to teach agents good engineering habits. If these skills help you, go star theirs too.
+The original senior-skills was written from scratch by its author. This repo is a rebranded version with attribution preserved. It learned from people who figured out how to teach agents good engineering habits. If these skills help you, go star theirs too.
 
 | Project | What we learned from it |
 |---|---|
@@ -420,19 +420,20 @@ The Senior Five began as five prompts shared in the AI-engineering community; th
 
 ## ⭐ Star history
 
-<a href="https://star-history.com/#milad-raeisi/senior-skills&Date">
+<a href="https://star-history.com/#medissaoui711/master_skills&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=milad-raeisi/senior-skills&type=Date&theme=dark">
-    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=milad-raeisi/senior-skills&type=Date" width="640">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=medissaoui711/master_skills&type=Date&theme=dark">
+    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=medissaoui711/master_skills&type=Date" width="640">
   </picture>
 </a>
 
 ## License
 
-[MIT](LICENSE) © 2026 Milad Raeisi
+MIT © 2026 — Original work: Milad Raeisi — senior-skills — MIT
+Modified / Rebranded version in this repo: master_skills — MIT
+This repo is a rebranded fork. Original attribution is preserved. This is not claimed as written from scratch.
 
 <div align="center">
 <br>
-<b>If senior-skills made your agent noticeably better, a ⭐ helps other developers find it.</b>
+<b>If master_skills made your agent noticeably better, a ⭐ helps other developers find it.</b>
 </div>
-# master_skills

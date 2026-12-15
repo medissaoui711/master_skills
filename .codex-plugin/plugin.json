@@ -1,13 +1,13 @@
 {
-  "name": "senior-skills",
-  "version": "1.2.0",
+  "name": "master_skills",
+  "version": "1.0.0",
   "description": "Staff-engineer judgment for coding agents: state machines, prior art, bug triage, finishing the job, CI audits, debugging, TDD, review, and security.",
   "author": {
-    "name": "Milad Raeisi",
-    "url": "https://github.com/milad-raeisi"
+    "name": "Mohamed Issaoui",
+    "url": "https://github.com/medissaoui711"
   },
-  "homepage": "https://github.com/milad-raeisi/senior-skills",
-  "repository": "https://github.com/milad-raeisi/senior-skills",
+  "homepage": "https://github.com/medissaoui711/master_skills",
+  "repository": "https://github.com/medissaoui711/master_skills",
   "license": "MIT",
   "keywords": [
     "skills",
@@ -19,10 +19,10 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Senior Skills",
+    "displayName": "master_skills",
     "shortDescription": "Staff-engineer judgment for coding agents",
     "longDescription": "Fifteen skills that change how a coding agent works: hunt implicit state machines, research prior art before building, triage bugs by likelihood and severity, finish the whole job, audit CI with data, and debug, test, review, and secure code like a staff engineer.",
-    "developerName": "Milad Raeisi",
+    "developerName": "Mohamed Issaoui",
     "category": "Developer Tools",
     "capabilities": [
       "Interactive",
@@ -34,7 +34,7 @@
       "Audit this repo's CI and tell me where the time goes.",
       "Triage these bugs and fix only the ones that matter."
     ],
-    "websiteURL": "https://github.com/milad-raeisi/senior-skills",
+    "websiteURL": "https://github.com/medissaoui711/master_skills",
     "brandColor": "#6366F1",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.png"

@@ -1,10 +1,10 @@
-# Contributing to senior-skills
+# Contributing to master_skills
 
 Thanks for helping agents work more like senior engineers. The bar for this repo is simple: **every skill should encode a judgment call that measurably changes what an agent does.** A list of best practices the model already knows doesn't qualify; a decision procedure it gets wrong without help does.
 
 ## Good contributions
 
-- **A new skill** for a judgment call agents keep getting wrong. Open a [skill request](../../issues/new?template=skill-request.yml) first so we can discuss scope.
+- **A new skill** for a judgment call agents keep getting wrong. Open a [skill request](https://github.com/medissaoui711/master_skills/issues/new?template=skill-request.yml) first so we can discuss scope.
 - **Improvements from real use**: a skill that didn't trigger, triggered wrongly, or led an agent astray. Include the prompt and what happened.
 - **Better scripts**: deterministic helpers that remove guesswork (like `ci_audit.py`).
 - **Ports and packaging** for more agents.
@@ -27,7 +27,7 @@ description: What it does and when to use it, with concrete trigger phrases. One
 license: MIT
 metadata:
   category: craft              # flagship, senior-five, or craft
-  version: "1.2.0"             # equals the plugin version
+  version: "1.0.0"             # equals the plugin version
 ---
 ```
 
